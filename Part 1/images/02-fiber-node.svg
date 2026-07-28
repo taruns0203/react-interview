@@ -1,0 +1,68 @@
+<svg viewBox="0 0 750 620" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="shadow2" x="-2%" y="-2%" width="104%" height="108%">
+      <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="#000" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="750" height="620" fill="#ffffff" rx="12"/>
+
+  <!-- Title -->
+  <text x="375" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">Fiber Node — Key Fields</text>
+
+  <!-- Main Card -->
+  <rect x="60" y="55" width="630" height="540" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow2)"/>
+
+  <!-- Section 1: Identity -->
+  <rect x="80" y="70" width="590" height="25" rx="6" fill="#6366f1"/>
+  <text x="90" y="87" font-size="13" font-weight="700" fill="#fff">🏷️ IDENTITY</text>
+
+  <text x="100" y="115" font-size="13" fill="#334155" font-weight="600">tag</text>
+  <text x="230" y="115" font-size="13" fill="#64748b">FunctionComponent (0), HostComponent (5), etc.</text>
+  <text x="100" y="138" font-size="13" fill="#334155" font-weight="600">type</text>
+  <text x="230" y="138" font-size="13" fill="#64748b">'div', 'span', App, Header (function ya string)</text>
+  <text x="100" y="161" font-size="13" fill="#334155" font-weight="600">key</text>
+  <text x="230" y="161" font-size="13" fill="#64748b">Reconciliation key — list items ke liye</text>
+
+  <!-- Section 2: Tree Pointers -->
+  <rect x="80" y="180" width="590" height="25" rx="6" fill="#3b82f6"/>
+  <text x="90" y="197" font-size="13" font-weight="700" fill="#fff">🌲 TREE POINTERS</text>
+
+  <text x="100" y="225" font-size="13" fill="#334155" font-weight="600">child</text>
+  <text x="230" y="225" font-size="13" fill="#64748b">Pehla child fiber</text>
+  <text x="100" y="248" font-size="13" fill="#334155" font-weight="600">sibling</text>
+  <text x="230" y="248" font-size="13" fill="#64748b">Next sibling fiber</text>
+  <text x="100" y="271" font-size="13" fill="#334155" font-weight="600">return</text>
+  <text x="230" y="271" font-size="13" fill="#64748b">Parent fiber</text>
+
+  <!-- Section 3: State & Props -->
+  <rect x="80" y="290" width="590" height="25" rx="6" fill="#10b981"/>
+  <text x="90" y="307" font-size="13" font-weight="700" fill="#fff">📦 STATE &amp; PROPS</text>
+
+  <text x="100" y="335" font-size="13" fill="#334155" font-weight="600">memoizedState</text>
+  <text x="230" y="335" font-size="13" fill="#64748b">Hooks ki linked list (useState, useEffect, etc.)</text>
+  <text x="100" y="358" font-size="13" fill="#334155" font-weight="600">memoizedProps</text>
+  <text x="230" y="358" font-size="13" fill="#64748b">Last render mein use hue props</text>
+  <text x="100" y="381" font-size="13" fill="#334155" font-weight="600">pendingProps</text>
+  <text x="230" y="381" font-size="13" fill="#64748b">Naye aaye props</text>
+
+  <!-- Section 4: Effects & Priority -->
+  <rect x="80" y="400" width="590" height="25" rx="6" fill="#f59e0b"/>
+  <text x="90" y="417" font-size="13" font-weight="700" fill="#fff">⚡ EFFECTS &amp; PRIORITY</text>
+
+  <text x="100" y="445" font-size="13" fill="#334155" font-weight="600">flags</text>
+  <text x="230" y="445" font-size="13" fill="#64748b">Placement | Update | Deletion (bitmask)</text>
+  <text x="100" y="468" font-size="13" fill="#334155" font-weight="600">subtreeFlags</text>
+  <text x="230" y="468" font-size="13" fill="#64748b">Children ke flags ka total — fast skip ke liye</text>
+  <text x="100" y="491" font-size="13" fill="#334155" font-weight="600">lanes</text>
+  <text x="230" y="491" font-size="13" fill="#64748b">Priority bitmask — SyncLane, TransitionLane, etc.</text>
+
+  <!-- Section 5: Double Buffering -->
+  <rect x="80" y="510" width="590" height="25" rx="6" fill="#ec4899"/>
+  <text x="90" y="527" font-size="13" font-weight="700" fill="#fff">🔄 DOUBLE BUFFERING</text>
+
+  <text x="100" y="555" font-size="13" fill="#334155" font-weight="600">alternate</text>
+  <text x="230" y="555" font-size="13" fill="#64748b">Doosre tree ka corresponding fiber (current ↔ WIP)</text>
+  <text x="100" y="578" font-size="13" fill="#334155" font-weight="600">stateNode</text>
+  <text x="230" y="578" font-size="13" fill="#64748b">Actual DOM node ya class instance</text>
+</svg>

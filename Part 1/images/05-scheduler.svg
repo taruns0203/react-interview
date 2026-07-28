@@ -1,0 +1,47 @@
+<svg viewBox="0 0 780 420" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, sans-serif">
+  <defs>
+    <filter id="shadow5" x="-2%" y="-3%" width="104%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <rect width="780" height="420" fill="#fff" rx="12"/>
+
+  <text x="390" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#1e293b">React Scheduler — Priority Queue</text>
+
+  <!-- Priority lanes -->
+  <!-- Immediate / Sync -->
+  <rect x="40" y="60" width="700" height="60" rx="12" fill="#fef2f2" stroke="#fca5a5" filter="url(#shadow5)"/>
+  <rect x="50" y="68" width="90" height="22" rx="6" fill="#ef4444"/>
+  <text x="95" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">🔴 SYNC</text>
+  <text x="50" y="108" font-size="12" fill="#475569" font-weight="600">Click | Keypress | Input | flushSync()</text>
+  <text x="560" y="95" font-size="12" fill="#dc2626" font-weight="700">Process immediately</text>
+
+  <!-- Default -->
+  <rect x="40" y="135" width="700" height="60" rx="12" fill="#fffbeb" stroke="#fcd34d" filter="url(#shadow5)"/>
+  <rect x="50" y="143" width="110" height="22" rx="6" fill="#f59e0b"/>
+  <text x="105" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">🟡 DEFAULT</text>
+  <text x="50" y="183" font-size="12" fill="#475569" font-weight="600">Normal setState() calls</text>
+  <text x="560" y="170" font-size="12" fill="#d97706" font-weight="700">Process soon</text>
+
+  <!-- Transition -->
+  <rect x="40" y="210" width="700" height="60" rx="12" fill="#f0fdf4" stroke="#86efac" filter="url(#shadow5)"/>
+  <rect x="50" y="218" width="130" height="22" rx="6" fill="#10b981"/>
+  <text x="115" y="233" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">🟢 TRANSITION</text>
+  <text x="50" y="258" font-size="12" fill="#475569" font-weight="600">startTransition() | useDeferredValue()</text>
+  <text x="560" y="245" font-size="12" fill="#059669" font-weight="700">Can be interrupted</text>
+
+  <!-- Idle -->
+  <rect x="40" y="285" width="700" height="60" rx="12" fill="#eff6ff" stroke="#93c5fd" filter="url(#shadow5)"/>
+  <rect x="50" y="293" width="90" height="22" rx="6" fill="#3b82f6"/>
+  <text x="95" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">🔵 IDLE</text>
+  <text x="50" y="333" font-size="12" fill="#475569" font-weight="600">Offscreen rendering | Speculative work</text>
+  <text x="560" y="320" font-size="12" fill="#2563eb" font-weight="700">When free only</text>
+
+  <!-- Arrow showing priority -->
+  <text x="390" y="385" text-anchor="middle" font-size="14" font-weight="700" fill="#94a3b8">⬆ HIGH PRIORITY ─────────────── LOW PRIORITY ⬇</text>
+
+  <!-- Note -->
+  <rect x="40" y="395" width="700" height="20" rx="6" fill="#f8fafc"/>
+  <text x="390" y="410" text-anchor="middle" font-size="11" fill="#94a3b8">Higher priority updates can interrupt lower priority renders</text>
+</svg>
