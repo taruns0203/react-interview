@@ -181,75 +181,6 @@ Har React element ka ek **Fiber Node** banta hai. Yeh ek JavaScript object hai j
 
 ![Fiber Node — Key Fields](./images/02-fiber-node.svg)
 
-<!-- SVG source: images/02-fiber-node.svg -->
-<svg viewBox="0 0 750 620" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, sans-serif">
-  <defs>
-    <filter id="shadow2" x="-2%" y="-2%" width="104%" height="108%">
-      <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="#000" flood-opacity="0.08"/>
-    </filter>
-  </defs>
-
-  <rect width="750" height="620" fill="#ffffff" rx="12"/>
-
-  <!-- Title -->
-  <text x="375" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">Fiber Node — Key Fields</text>
-
-  <!-- Main Card -->
-  <rect x="60" y="55" width="630" height="540" rx="16" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" filter="url(#shadow2)"/>
-
-  <!-- Section 1: Identity -->
-  <rect x="80" y="70" width="590" height="25" rx="6" fill="#6366f1"/>
-  <text x="90" y="87" font-size="13" font-weight="700" fill="#fff">🏷️ IDENTITY</text>
-
-  <text x="100" y="115" font-size="13" fill="#334155" font-weight="600">tag</text>
-  <text x="230" y="115" font-size="13" fill="#64748b">FunctionComponent (0), HostComponent (5), etc.</text>
-  <text x="100" y="138" font-size="13" fill="#334155" font-weight="600">type</text>
-  <text x="230" y="138" font-size="13" fill="#64748b">'div', 'span', App, Header (function ya string)</text>
-  <text x="100" y="161" font-size="13" fill="#334155" font-weight="600">key</text>
-  <text x="230" y="161" font-size="13" fill="#64748b">Reconciliation key — list items ke liye</text>
-
-  <!-- Section 2: Tree Pointers -->
-  <rect x="80" y="180" width="590" height="25" rx="6" fill="#3b82f6"/>
-  <text x="90" y="197" font-size="13" font-weight="700" fill="#fff">🌲 TREE POINTERS</text>
-
-  <text x="100" y="225" font-size="13" fill="#334155" font-weight="600">child</text>
-  <text x="230" y="225" font-size="13" fill="#64748b">Pehla child fiber</text>
-  <text x="100" y="248" font-size="13" fill="#334155" font-weight="600">sibling</text>
-  <text x="230" y="248" font-size="13" fill="#64748b">Next sibling fiber</text>
-  <text x="100" y="271" font-size="13" fill="#334155" font-weight="600">return</text>
-  <text x="230" y="271" font-size="13" fill="#64748b">Parent fiber</text>
-
-  <!-- Section 3: State & Props -->
-  <rect x="80" y="290" width="590" height="25" rx="6" fill="#10b981"/>
-  <text x="90" y="307" font-size="13" font-weight="700" fill="#fff">📦 STATE &amp; PROPS</text>
-
-  <text x="100" y="335" font-size="13" fill="#334155" font-weight="600">memoizedState</text>
-  <text x="230" y="335" font-size="13" fill="#64748b">Hooks ki linked list (useState, useEffect, etc.)</text>
-  <text x="100" y="358" font-size="13" fill="#334155" font-weight="600">memoizedProps</text>
-  <text x="230" y="358" font-size="13" fill="#64748b">Last render mein use hue props</text>
-  <text x="100" y="381" font-size="13" fill="#334155" font-weight="600">pendingProps</text>
-  <text x="230" y="381" font-size="13" fill="#64748b">Naye aaye props</text>
-
-  <!-- Section 4: Effects & Priority -->
-  <rect x="80" y="400" width="590" height="25" rx="6" fill="#f59e0b"/>
-  <text x="90" y="417" font-size="13" font-weight="700" fill="#fff">⚡ EFFECTS &amp; PRIORITY</text>
-
-  <text x="100" y="445" font-size="13" fill="#334155" font-weight="600">flags</text>
-  <text x="230" y="445" font-size="13" fill="#64748b">Placement | Update | Deletion (bitmask)</text>
-  <text x="100" y="468" font-size="13" fill="#334155" font-weight="600">subtreeFlags</text>
-  <text x="230" y="468" font-size="13" fill="#64748b">Children ke flags ka total — fast skip ke liye</text>
-  <text x="100" y="491" font-size="13" fill="#334155" font-weight="600">lanes</text>
-  <text x="230" y="491" font-size="13" fill="#64748b">Priority bitmask — SyncLane, TransitionLane, etc.</text>
-
-  <!-- Section 5: Double Buffering -->
-  <rect x="80" y="510" width="590" height="25" rx="6" fill="#ec4899"/>
-  <text x="90" y="527" font-size="13" font-weight="700" fill="#fff">🔄 DOUBLE BUFFERING</text>
-
-  <text x="100" y="555" font-size="13" fill="#334155" font-weight="600">alternate</text>
-  <text x="230" y="555" font-size="13" fill="#64748b">Doosre tree ka corresponding fiber (current ↔ WIP)</text>
-  <text x="100" y="578" font-size="13" fill="#334155" font-weight="600">stateNode</text>
-  <text x="230" y="578" font-size="13" fill="#64748b">Actual DOM node ya class instance</text>
-</svg>
 ```
 
 **Caption:** Ek Fiber node ke andar identity, tree structure, state, effects, priority aur double buffering — sab ek object mein.
@@ -286,77 +217,7 @@ Render Phase wo phase hai jahan React kaam karta hai — components call karta h
 
 **Purpose:** Dikhata hai render phase mein React kaise har node ko process karta hai.
 
-```svg
-<svg viewBox="0 0 820 560" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, sans-serif">
-  <defs>
-    <filter id="shadow3" x="-3%" y="-3%" width="106%" height="112%">
-      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.08"/>
-    </filter>
-    <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#6366f1"/>
-    </marker>
-    <marker id="arr3g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/>
-    </marker>
-  </defs>
-
-  <rect width="820" height="560" fill="#fff" rx="12"/>
-
-  <!-- Title -->
-  <text x="410" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1e293b">Render Phase — beginWork ↓ &amp; completeWork ↑</text>
-
-  <!-- Step boxes -->
-  <!-- beginWork steps (going down - blue) -->
-  <rect x="30" y="60" width="220" height="42" rx="10" fill="#6366f1" filter="url(#shadow3)"/>
-  <text x="140" y="86" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">① beginWork(App)</text>
-
-  <rect x="80" y="130" width="220" height="42" rx="10" fill="#818cf8" filter="url(#shadow3)"/>
-  <text x="190" y="156" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">② beginWork(Header)</text>
-
-  <rect x="80" y="210" width="220" height="42" rx="10" fill="#818cf8" filter="url(#shadow3)"/>
-  <text x="190" y="236" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">④ beginWork(Main)</text>
-
-  <rect x="130" y="280" width="220" height="42" rx="10" fill="#a5b4fc" filter="url(#shadow3)"/>
-  <text x="240" y="306" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">⑤ beginWork(Post)</text>
-
-  <rect x="80" y="370" width="220" height="42" rx="10" fill="#818cf8" filter="url(#shadow3)"/>
-  <text x="190" y="396" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">⑧ beginWork(Footer)</text>
-
-  <!-- completeWork steps (going up - green) -->
-  <rect x="490" y="130" width="250" height="42" rx="10" fill="#10b981" filter="url(#shadow3)"/>
-  <text x="615" y="156" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">③ completeWork(Header)</text>
-
-  <rect x="520" y="280" width="250" height="42" rx="10" fill="#34d399" filter="url(#shadow3)"/>
-  <text x="645" y="306" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">⑥ completeWork(Post)</text>
-
-  <rect x="490" y="210" width="250" height="42" rx="10" fill="#10b981" filter="url(#shadow3)"/>
-  <text x="615" y="236" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">⑦ completeWork(Main)</text>
-
-  <rect x="490" y="370" width="250" height="42" rx="10" fill="#10b981" filter="url(#shadow3)"/>
-  <text x="615" y="396" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">⑨ completeWork(Footer)</text>
-
-  <rect x="340" y="450" width="250" height="42" rx="10" fill="#059669" filter="url(#shadow3)"/>
-  <text x="465" y="476" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">⑩ completeWork(App)</text>
-
-  <!-- Arrows -->
-  <line x1="140" y1="102" x2="190" y2="126" stroke="#6366f1" stroke-width="2" marker-end="url(#arr3)"/>
-  <line x1="300" y1="151" x2="486" y2="151" stroke="#10b981" stroke-width="2" marker-end="url(#arr3g)"/>
-  <line x1="190" y1="172" x2="190" y2="206" stroke="#6366f1" stroke-width="2" marker-end="url(#arr3)"/>
-  <line x1="190" y1="252" x2="240" y2="276" stroke="#6366f1" stroke-width="2" marker-end="url(#arr3)"/>
-  <line x1="350" y1="301" x2="516" y2="301" stroke="#10b981" stroke-width="2" marker-end="url(#arr3g)"/>
-  <line x1="615" y1="276" x2="615" y2="256" stroke="#10b981" stroke-width="2" marker-end="url(#arr3g)"/>
-  <line x1="190" y1="252" x2="190" y2="366" stroke="#6366f1" stroke-width="2" stroke-dasharray="5,5"/>
-  <line x1="300" y1="391" x2="486" y2="391" stroke="#10b981" stroke-width="2" marker-end="url(#arr3g)"/>
-  <line x1="465" y1="450" x2="465" y2="416" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4,4"/>
-
-  <!-- Labels -->
-  <rect x="30" y="500" width="760" height="46" rx="10" fill="#f1f5f9" stroke="#e2e8f0"/>
-  <rect x="50" y="513" width="18" height="18" rx="4" fill="#6366f1"/>
-  <text x="78" y="527" font-size="12" fill="#475569">beginWork — Top Down (component call, hooks run)</text>
-  <rect x="400" y="513" width="18" height="18" rx="4" fill="#10b981"/>
-  <text x="428" y="527" font-size="12" fill="#475569">completeWork — Bottom Up (DOM create, flags bubble)</text>
-</svg>
-```
+![Render Phase — beginWork & completeWork Flow](./images/03-render-phase.svg)
 
 **Caption:** React pehle neeche jaata hai (beginWork) phir upar aata hai (completeWork) — har node pe ek baar.
 
@@ -400,67 +261,7 @@ Kyun? Kyunki DOM half-updated state mein nahi chhod sakte — user ko inconsiste
 
 **Purpose:** Dikhata hai commit phase ke sub-phases aur useEffect/useLayoutEffect ka timing.
 
-```svg
-<svg viewBox="0 0 800 340" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, sans-serif">
-  <defs>
-    <filter id="shadow4" x="-2%" y="-4%" width="104%" height="116%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.07"/>
-    </filter>
-  </defs>
-
-  <rect width="800" height="340" fill="#fff" rx="12"/>
-
-  <!-- Title -->
-  <text x="400" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#1e293b">Commit Phase Timeline</text>
-
-  <!-- Timeline line -->
-  <line x1="60" y1="80" x2="740" y2="80" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
-
-  <!-- Phase 1: beforeMutation -->
-  <rect x="60" y="55" width="150" height="50" rx="10" fill="#f59e0b" filter="url(#shadow4)"/>
-  <text x="135" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">beforeMutation</text>
-  <text x="135" y="93" text-anchor="middle" font-size="10" fill="#fef3c7">DOM read (snapshot)</text>
-
-  <!-- Phase 2: mutation -->
-  <rect x="230" y="55" width="150" height="50" rx="10" fill="#ef4444" filter="url(#shadow4)"/>
-  <text x="305" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">mutation</text>
-  <text x="305" y="93" text-anchor="middle" font-size="10" fill="#fecaca">DOM write (changes)</text>
-
-  <!-- Swap marker -->
-  <rect x="305" y="115" width="120" height="26" rx="6" fill="#1e293b"/>
-  <text x="365" y="133" text-anchor="middle" font-size="10" font-weight="600" fill="#fbbf24">current = WIP ⟳</text>
-
-  <!-- Phase 3: layout -->
-  <rect x="400" y="55" width="150" height="50" rx="10" fill="#8b5cf6" filter="url(#shadow4)"/>
-  <text x="475" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">layout</text>
-  <text x="475" y="93" text-anchor="middle" font-size="10" fill="#ede9fe">useLayoutEffect ▶</text>
-
-  <!-- Browser Paint -->
-  <rect x="570" y="55" width="80" height="50" rx="10" fill="#06b6d4" filter="url(#shadow4)"/>
-  <text x="610" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">🎨 Paint</text>
-  <text x="610" y="93" text-anchor="middle" font-size="10" fill="#cffafe">Browser</text>
-
-  <!-- Phase 4: passive effects -->
-  <rect x="670" y="55" width="70" height="50" rx="10" fill="#10b981" filter="url(#shadow4)"/>
-  <text x="705" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">useEffect</text>
-  <text x="705" y="93" text-anchor="middle" font-size="9" fill="#d1fae5">Async ▶</text>
-
-  <!-- Sync bracket -->
-  <rect x="50" y="155" width="510" height="30" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1"/>
-  <text x="305" y="175" text-anchor="middle" font-size="12" font-weight="600" fill="#dc2626">🔒 SYNCHRONOUS — Cannot interrupt</text>
-
-  <!-- Async bracket -->
-  <rect x="570" y="155" width="180" height="30" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1"/>
-  <text x="660" y="175" text-anchor="middle" font-size="12" font-weight="600" fill="#16a34a">⏰ ASYNC — After paint</text>
-
-  <!-- Key Insight Box -->
-  <rect x="60" y="210" width="680" height="110" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="80" y="235" font-size="13" font-weight="700" fill="#1e293b">💡 Key Interview Point:</text>
-  <text x="80" y="258" font-size="12" fill="#475569">• useLayoutEffect → mutation ke baad, paint se PEHLE chalta hai (DOM ready, screen pe nahi dikha)</text>
-  <text x="80" y="278" font-size="12" fill="#475569">• useEffect → paint ke BAAD chalta hai (screen pe dikh chuka, async schedule)</text>
-  <text x="80" y="298" font-size="12" fill="#475569">• current pointer mutation phase mein swap hota hai — ab WIP tree hi current ban gaya</text>
-</svg>
-```
+![Commit Phase Timeline](./images/04-commit-phase.svg)
 
 **Caption:** Commit phase synchronous hai — beforeMutation, mutation, layout ek saath hote hain. useEffect paint ke baad async chalta hai.
 
@@ -487,55 +288,7 @@ Socho aise — React ke paas ek **priority queue** hai:
 
 **Purpose:** Dikhata hai React kaise different updates ko priority ke hisaab se schedule karta hai.
 
-```svg
-<svg viewBox="0 0 780 420" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, sans-serif">
-  <defs>
-    <filter id="shadow5" x="-2%" y="-3%" width="104%" height="112%">
-      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.07"/>
-    </filter>
-  </defs>
-
-  <rect width="780" height="420" fill="#fff" rx="12"/>
-
-  <text x="390" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#1e293b">React Scheduler — Priority Queue</text>
-
-  <!-- Priority lanes -->
-  <!-- Immediate / Sync -->
-  <rect x="40" y="60" width="700" height="60" rx="12" fill="#fef2f2" stroke="#fca5a5" filter="url(#shadow5)"/>
-  <rect x="50" y="68" width="90" height="22" rx="6" fill="#ef4444"/>
-  <text x="95" y="83" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">🔴 SYNC</text>
-  <text x="50" y="108" font-size="12" fill="#475569" font-weight="600">Click | Keypress | Input | flushSync()</text>
-  <text x="560" y="95" font-size="12" fill="#dc2626" font-weight="700">Process immediately</text>
-
-  <!-- Default -->
-  <rect x="40" y="135" width="700" height="60" rx="12" fill="#fffbeb" stroke="#fcd34d" filter="url(#shadow5)"/>
-  <rect x="50" y="143" width="110" height="22" rx="6" fill="#f59e0b"/>
-  <text x="105" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">🟡 DEFAULT</text>
-  <text x="50" y="183" font-size="12" fill="#475569" font-weight="600">Normal setState() calls</text>
-  <text x="560" y="170" font-size="12" fill="#d97706" font-weight="700">Process soon</text>
-
-  <!-- Transition -->
-  <rect x="40" y="210" width="700" height="60" rx="12" fill="#f0fdf4" stroke="#86efac" filter="url(#shadow5)"/>
-  <rect x="50" y="218" width="130" height="22" rx="6" fill="#10b981"/>
-  <text x="115" y="233" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">🟢 TRANSITION</text>
-  <text x="50" y="258" font-size="12" fill="#475569" font-weight="600">startTransition() | useDeferredValue()</text>
-  <text x="560" y="245" font-size="12" fill="#059669" font-weight="700">Can be interrupted</text>
-
-  <!-- Idle -->
-  <rect x="40" y="285" width="700" height="60" rx="12" fill="#eff6ff" stroke="#93c5fd" filter="url(#shadow5)"/>
-  <rect x="50" y="293" width="90" height="22" rx="6" fill="#3b82f6"/>
-  <text x="95" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">🔵 IDLE</text>
-  <text x="50" y="333" font-size="12" fill="#475569" font-weight="600">Offscreen rendering | Speculative work</text>
-  <text x="560" y="320" font-size="12" fill="#2563eb" font-weight="700">When free only</text>
-
-  <!-- Arrow showing priority -->
-  <text x="390" y="385" text-anchor="middle" font-size="14" font-weight="700" fill="#94a3b8">⬆ HIGH PRIORITY ─────────────── LOW PRIORITY ⬇</text>
-
-  <!-- Note -->
-  <rect x="40" y="395" width="700" height="20" rx="6" fill="#f8fafc"/>
-  <text x="390" y="410" text-anchor="middle" font-size="11" fill="#94a3b8">Higher priority updates can interrupt lower priority renders</text>
-</svg>
-```
+![React Scheduler — Priority Queue](./images/05-scheduler.svg)
 
 **Caption:** React ka scheduler updates ko priority ke hisaab se manage karta hai — user interactions pehle, background work baad mein.
 
@@ -585,60 +338,7 @@ const IdleLane            = 0b0100000000000000000000000000000;
 
 **Purpose:** Dikhata hai ki Lanes kaise bitmask operations se kaam karti hain.
 
-```svg
-<svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" font-family="'SF Mono', 'Fira Code', monospace">
-  <rect width="780" height="300" fill="#fff" rx="12"/>
-
-  <text x="390" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#1e293b" font-family="Inter, sans-serif">Lane Priorities — 31-bit Bitmask</text>
-
-  <!-- Bit visualization -->
-  <!-- Sync Lane -->
-  <text x="30" y="68" font-size="12" fill="#ef4444" font-weight="700" font-family="Inter, sans-serif">SyncLane</text>
-  <text x="160" y="68" font-size="13" fill="#64748b">0000000000000000000000000000</text>
-  <text x="524" y="68" font-size="13" fill="#ef4444" font-weight="700">0</text>
-  <text x="537" y="68" font-size="13" fill="#ef4444" font-weight="700">1</text>
-  <text x="550" y="68" font-size="13" fill="#64748b">0</text>
-  <rect x="533" y="54" width="16" height="20" rx="3" fill="none" stroke="#ef4444" stroke-width="1.5"/>
-
-  <!-- Default Lane -->
-  <text x="30" y="98" font-size="12" fill="#f59e0b" font-weight="700" font-family="Inter, sans-serif">DefaultLane</text>
-  <text x="160" y="98" font-size="13" fill="#64748b">00000000000000000000000001</text>
-  <text x="498" y="98" font-size="13" fill="#f59e0b" font-weight="700">0</text>
-  <text x="511" y="98" font-size="13" fill="#f59e0b" font-weight="700">0</text>
-  <text x="524" y="98" font-size="13" fill="#64748b">000</text>
-  <rect x="498" y="84" width="16" height="20" rx="3" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
-
-  <!-- Transition Lane -->
-  <text x="30" y="128" font-size="12" fill="#10b981" font-weight="700" font-family="Inter, sans-serif">TransitionLane</text>
-  <text x="160" y="128" font-size="13" fill="#64748b">000000000000000000001</text>
-  <text x="433" y="128" font-size="13" fill="#10b981" font-weight="700">0</text>
-  <text x="446" y="128" font-size="13" fill="#64748b">00000000</text>
-  <rect x="433" y="114" width="16" height="20" rx="3" fill="none" stroke="#10b981" stroke-width="1.5"/>
-
-  <!-- Idle Lane -->
-  <text x="30" y="158" font-size="12" fill="#3b82f6" font-weight="700" font-family="Inter, sans-serif">IdleLane</text>
-  <text x="160" y="158" font-size="13" fill="#64748b">0</text>
-  <text x="173" y="158" font-size="13" fill="#3b82f6" font-weight="700">1</text>
-  <text x="186" y="158" font-size="13" fill="#64748b">00000000000000000000000000000</text>
-  <rect x="169" y="144" width="16" height="20" rx="3" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
-
-  <!-- Operations box -->
-  <rect x="30" y="185" width="720" height="100" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="50" y="210" font-size="13" font-weight="700" fill="#1e293b" font-family="Inter, sans-serif">Bitmask Operations — O(1) speed:</text>
-
-  <text x="50" y="235" font-size="12" fill="#475569" font-family="Inter, sans-serif">Check priority:</text>
-  <text x="200" y="235" font-size="12" fill="#6366f1">(lanes &amp; SyncLane) !== 0</text>
-  <text x="480" y="235" font-size="12" fill="#94a3b8" font-family="Inter, sans-serif">// kya sync kaam hai?</text>
-
-  <text x="50" y="258" font-size="12" fill="#475569" font-family="Inter, sans-serif">Combine:</text>
-  <text x="200" y="258" font-size="12" fill="#6366f1">lanes = SyncLane | DefaultLane</text>
-  <text x="480" y="258" font-size="12" fill="#94a3b8" font-family="Inter, sans-serif">// dono lanes merge</text>
-
-  <text x="50" y="273" font-size="12" fill="#475569" font-family="Inter, sans-serif">Remove:</text>
-  <text x="200" y="273" font-size="12" fill="#6366f1">remaining = lanes &amp; ~SyncLane</text>
-  <text x="480" y="273" font-size="12" fill="#94a3b8" font-family="Inter, sans-serif">// sync lane hata do</text>
-</svg>
-```
+![Lane Priority Bitmask](./images/06-lane-priorities.svg)
 
 **Caption:** Lanes bitmask hai — har bit ek priority. Bitwise operations se O(1) mein priority check, merge aur remove hota hai.
 
@@ -667,76 +367,7 @@ const IdleLane            = 0b0100000000000000000000000000000;
 
 **Purpose:** Comparison — purana React sab ek saath karta tha, naya React todke karta hai.
 
-```svg
-<svg viewBox="0 0 800 380" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, sans-serif">
-  <rect width="800" height="380" fill="#fff" rx="12"/>
-
-  <text x="400" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#1e293b">Synchronous vs Concurrent Rendering</text>
-
-  <!-- Sync Rendering -->
-  <text x="50" y="65" font-size="14" font-weight="700" fill="#ef4444">❌ Synchronous (React 15)</text>
-
-  <!-- Timeline -->
-  <line x1="50" y1="90" x2="750" y2="90" stroke="#e2e8f0" stroke-width="2"/>
-
-  <!-- Big block -->
-  <rect x="50" y="75" width="500" height="30" rx="6" fill="#ef4444" opacity="0.9"/>
-  <text x="300" y="95" text-anchor="middle" font-size="11" font-weight="600" fill="#fff">Render entire tree (300ms) 🔒 BLOCKED</text>
-
-  <rect x="550" y="75" width="80" height="30" rx="6" fill="#06b6d4"/>
-  <text x="590" y="95" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">Commit</text>
-
-  <rect x="630" y="75" width="60" height="30" rx="6" fill="#8b5cf6"/>
-  <text x="660" y="95" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">Paint</text>
-
-  <!-- User input indicator -->
-  <line x1="200" y1="110" x2="200" y2="135" stroke="#f59e0b" stroke-width="2"/>
-  <text x="200" y="148" text-anchor="middle" font-size="10" fill="#f59e0b" font-weight="600">⌨️ User types</text>
-  <text x="200" y="162" text-anchor="middle" font-size="10" fill="#dc2626">Response: 300ms+ 😤</text>
-
-  <!-- Concurrent Rendering -->
-  <text x="50" y="205" font-size="14" font-weight="700" fill="#10b981">✅ Concurrent (React 18+)</text>
-
-  <line x1="50" y1="230" x2="750" y2="230" stroke="#e2e8f0" stroke-width="2"/>
-
-  <!-- Chunked blocks -->
-  <rect x="50" y="215" width="80" height="30" rx="6" fill="#10b981"/>
-  <text x="90" y="235" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">5ms</text>
-
-  <rect x="140" y="215" width="30" height="30" rx="6" fill="#e2e8f0"/>
-  <text x="155" y="235" text-anchor="middle" font-size="9" fill="#64748b">🎨</text>
-
-  <rect x="180" y="215" width="80" height="30" rx="6" fill="#10b981"/>
-  <text x="220" y="235" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">5ms</text>
-
-  <!-- User input - handled immediately -->
-  <rect x="270" y="215" width="90" height="30" rx="6" fill="#f59e0b"/>
-  <text x="315" y="235" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">⌨️ User Input</text>
-
-  <rect x="370" y="215" width="80" height="30" rx="6" fill="#10b981"/>
-  <text x="410" y="235" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">5ms</text>
-
-  <rect x="460" y="215" width="30" height="30" rx="6" fill="#e2e8f0"/>
-  <text x="475" y="235" text-anchor="middle" font-size="9" fill="#64748b">🎨</text>
-
-  <rect x="500" y="215" width="80" height="30" rx="6" fill="#10b981"/>
-  <text x="540" y="235" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">5ms</text>
-
-  <rect x="590" y="215" width="60" height="30" rx="6" fill="#06b6d4"/>
-  <text x="620" y="235" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">Commit</text>
-
-  <rect x="660" y="215" width="50" height="30" rx="6" fill="#8b5cf6"/>
-  <text x="685" y="235" text-anchor="middle" font-size="10" font-weight="600" fill="#fff">Paint</text>
-
-  <line x1="315" y1="250" x2="315" y2="275" stroke="#f59e0b" stroke-width="2"/>
-  <text x="315" y="288" text-anchor="middle" font-size="10" fill="#16a34a" font-weight="600">Response: &lt;16ms 🎉</text>
-
-  <!-- Bottom comparison -->
-  <rect x="50" y="310" width="700" height="55" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
-  <text x="80" y="332" font-size="12" fill="#475569">🔴 Sync: 300ms block → user frustrated</text>
-  <text x="80" y="352" font-size="12" fill="#475569">🟢 Concurrent: 5ms chunks → user ko immediate response, total time same hai</text>
-</svg>
-```
+![Synchronous vs Concurrent Rendering](./images/07-concurrent-rendering.svg)
 
 **Caption:** Concurrent rendering mein React kaam todke karta hai — har 5ms ke baad browser ko time deta hai. Total kaam same hai, par user ko jank feel nahi hota.
 
@@ -835,91 +466,7 @@ Purane React mein yeh sab ek saath process hota — result? **Scroll jank, dropp
 
 **Purpose:** Dikhata hai ki real production app mein Fiber kaise different priorities ko handle karta hai.
 
-```svg
-<svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, sans-serif">
-  <defs>
-    <filter id="shadow8" x="-2%" y="-2%" width="104%" height="108%">
-      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.08"/>
-    </filter>
-  </defs>
-
-  <rect width="800" height="520" fill="#fff" rx="12"/>
-
-  <!-- Title -->
-  <text x="400" y="32" text-anchor="middle" font-size="17" font-weight="700" fill="#1e293b">Instagram Feed — Fiber Priority Architecture</text>
-
-  <!-- Phone mockup -->
-  <rect x="30" y="55" width="220" height="430" rx="24" fill="#1e293b" filter="url(#shadow8)"/>
-  <rect x="38" y="75" width="204" height="390" rx="8" fill="#fafafa"/>
-
-  <!-- Stories bar -->
-  <rect x="44" y="80" width="192" height="50" rx="6" fill="#fff" stroke="#e2e8f0"/>
-  <circle cx="70" cy="105" r="16" fill="#e11d48" opacity="0.2" stroke="#e11d48" stroke-width="2"/>
-  <circle cx="110" cy="105" r="16" fill="#8b5cf6" opacity="0.2" stroke="#8b5cf6" stroke-width="2"/>
-  <circle cx="150" cy="105" r="16" fill="#0ea5e9" opacity="0.2" stroke="#0ea5e9" stroke-width="2"/>
-  <circle cx="190" cy="105" r="16" fill="#10b981" opacity="0.2" stroke="#10b981" stroke-width="2"/>
-  <text x="140" y="77" text-anchor="middle" font-size="8" fill="#94a3b8">Stories</text>
-
-  <!-- Post 1 -->
-  <rect x="44" y="136" width="192" height="120" rx="6" fill="#fff" stroke="#e2e8f0"/>
-  <rect x="50" y="142" width="180" height="80" rx="4" fill="#dbeafe"/>
-  <text x="140" y="186" text-anchor="middle" font-size="10" fill="#64748b">📷 Photo Post</text>
-  <text x="56" y="250" font-size="9" fill="#475569">❤️ 💬 📤</text>
-
-  <!-- Post 2 -->
-  <rect x="44" y="262" width="192" height="120" rx="6" fill="#fff" stroke="#e2e8f0"/>
-  <rect x="50" y="268" width="180" height="80" rx="4" fill="#fce7f3"/>
-  <text x="140" y="312" text-anchor="middle" font-size="10" fill="#64748b">🎬 Reel</text>
-  <text x="56" y="376" font-size="9" fill="#475569">❤️ 💬 📤</text>
-
-  <!-- Post 3 placeholder -->
-  <rect x="44" y="388" width="192" height="70" rx="6" fill="#f1f5f9" stroke="#e2e8f0" stroke-dasharray="4"/>
-  <text x="140" y="428" text-anchor="middle" font-size="10" fill="#94a3b8">Loading...</text>
-
-  <!-- Priority connections -->
-  <!-- Sync Lane -->
-  <rect x="290" y="70" width="230" height="65" rx="12" fill="#fef2f2" stroke="#fca5a5" filter="url(#shadow8)"/>
-  <text x="300" y="92" font-size="12" font-weight="700" fill="#dc2626">🔴 SyncLane</text>
-  <text x="300" y="110" font-size="11" fill="#475569">Like button tap</text>
-  <text x="300" y="125" font-size="11" fill="#475569">Comment input typing</text>
-
-  <!-- Default Lane -->
-  <rect x="290" y="150" width="230" height="65" rx="12" fill="#fffbeb" stroke="#fcd34d" filter="url(#shadow8)"/>
-  <text x="300" y="172" font-size="12" font-weight="700" fill="#d97706">🟡 DefaultLane</text>
-  <text x="300" y="190" font-size="11" fill="#475569">Story tray update</text>
-  <text x="300" y="205" font-size="11" fill="#475569">New post notification</text>
-
-  <!-- Transition Lane -->
-  <rect x="290" y="230" width="230" height="65" rx="12" fill="#f0fdf4" stroke="#86efac" filter="url(#shadow8)"/>
-  <text x="300" y="252" font-size="12" font-weight="700" fill="#059669">🟢 TransitionLane</text>
-  <text x="300" y="270" font-size="11" fill="#475569">Feed infinite scroll</text>
-  <text x="300" y="285" font-size="11" fill="#475569">Search results rendering</text>
-
-  <!-- Idle Lane -->
-  <rect x="290" y="310" width="230" height="65" rx="12" fill="#eff6ff" stroke="#93c5fd" filter="url(#shadow8)"/>
-  <text x="300" y="332" font-size="12" font-weight="700" fill="#2563eb">🔵 IdleLane</text>
-  <text x="300" y="350" font-size="11" fill="#475569">Offscreen post pre-rendering</text>
-  <text x="300" y="365" font-size="11" fill="#475569">Analytics tracking</text>
-
-  <!-- Results Box -->
-  <rect x="560" y="70" width="210" height="305" rx="12" fill="#f8fafc" stroke="#e2e8f0" filter="url(#shadow8)"/>
-  <text x="665" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Results</text>
-
-  <text x="575" y="125" font-size="11" fill="#475569">Like: &lt;16ms ✅</text>
-  <text x="575" y="150" font-size="11" fill="#475569">Input: &lt;16ms ✅</text>
-  <text x="575" y="180" font-size="11" fill="#475569">Story: ~50ms ✅</text>
-  <text x="575" y="205" font-size="11" fill="#475569">Notification: ~80ms ✅</text>
-  <text x="575" y="240" font-size="11" fill="#475569">Feed scroll: ~200ms</text>
-  <text x="575" y="260" font-size="11" fill="#475569">(interruptible) ✅</text>
-  <text x="575" y="295" font-size="11" fill="#475569">Pre-render: idle time</text>
-  <text x="575" y="315" font-size="11" fill="#475569">Analytics: idle time</text>
-  <text x="575" y="340" font-size="11" fill="#475569">(no user impact) ✅</text>
-
-  <!-- Bottom note -->
-  <rect x="30" y="475" width="740" height="35" rx="8" fill="#f0fdf4" stroke="#86efac"/>
-  <text x="400" y="497" text-anchor="middle" font-size="12" fill="#059669" font-weight="600">Fiber ensures: Like button ALWAYS responds instantly, even during heavy feed rendering</text>
-</svg>
-```
+![Instagram Feed — Fiber Priority Architecture](./images/08-instagram-feed.svg)
 
 **Caption:** Instagram feed mein Fiber har action ko uski priority ke hisaab se handle karta hai — like turant, feed scroll background mein.
 

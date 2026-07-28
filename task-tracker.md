@@ -1,7 +1,7 @@
 # The Ultimate React & Next.js Interview Handbook — Task Tracker
 
 ## Part I: Foundations & Internals
-- `[ ]` Chapter 1: React Fiber Architecture
+- `[x]` Chapter 1: React Fiber Architecture
 - `[ ]` Chapter 2: Reconciliation & Diffing Algorithm
 - `[ ]` Chapter 3: Virtual DOM & Rendering Pipeline
 - `[ ]` Chapter 4: Event System & Synthetic Events
